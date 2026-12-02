@@ -4,7 +4,7 @@
 #define wrap_h
 class Wrap {
 public:
-  Wrap(int x, int y, int z);
+  void create(int x, int y, int z);
   int smallestSideArea();
   int surfaceArea();
 private:

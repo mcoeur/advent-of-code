@@ -1,5 +1,6 @@
 #include <SD.h>
 #include "lcd_screen.h"
+#include "wrap.h"
 #define BUF_LENGTH 100
 
 File myFile;
@@ -19,18 +20,21 @@ void setup() {
 }
 
 void run() {
-  bool done = false;
-  int current_floor = 0;
-  int read_count;
+  // bool done = false;
   int result = 0;
   unsigned long startTime;
   unsigned long endTime;
+  Wrap package;
 
   screen.write("Running...", TOP_LINE);
   startTime = millis();
-  while (!done) {
-  
-  }
+  // while (!done) {
+  // }
+
+  package.create(1, 1, 10);
+
+  result = package.surfaceArea() + package.smallestSideArea();
+
   endTime = millis();
   screen.write("Done !", TOP_LINE);
   screen.append(" [", TOP_LINE);
